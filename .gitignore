@@ -1,0 +1,37 @@
+# Секреты
+.env
+
+# Виртуальное окружение
+venv/
+venv_py311/
+.venv/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+dist/
+build/
+
+# Локальная БД и кеш
+chroma_db/
+*.db
+rag_cache.db
+api_rag_cache.db
+
+# Отладочные артефакты
+output.txt
+search_debug.txt
+
+# IDE / OS
+.idea/
+.vscode/
+*.swp
+Thumbs.db
+Desktop.ini
+
+# RAGAS / eval outputs
+ragas_results/
+*.csv
