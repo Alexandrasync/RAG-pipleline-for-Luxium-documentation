@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="ru" data-lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Luxium Knowledge Assistant — UI concept</title>
+<meta name="description" content="Мокап чат-интерфейса RAG-ассистента Luxium: сценарии вопросов, ответы с источниками из базы знаний." />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8E%A8%3C/text%3E%3C/svg%3E" />
+
+<style>
+  :root {
+    --border: #E4E6EB;
+    --border-accent: #BFDBFE;
+    --surface-0: #FAFAFB;
+    --surface-1: #FFFFFF;
+    --surface-2: #F3F4F6;
+    --text-primary: #101828;
+    --text-secondary: #475467;
+    --text-muted: #98A2B3;
+    --text-accent: #2563EB;
+    --on-accent: #FFFFFF;
+    --bg-accent: #EFF4FF;
+    --fill-accent: #2563EB;
+    --radius: 8px;
+    --page-bg: #F0F2F6;
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--page-bg);
+    color: var(--text-primary);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+
+  .page {
+    max-width: 820px;
+    margin: 0 auto;
+    padding: 32px 20px 40px;
+  }
+
+  /* ---------------- Header ---------------- */
+  .page-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 18px;
+  }
+
+  .brand {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .brand-emoji {
+    font-size: 28px;
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+    border-radius: 12px;
+    background: var(--surface-1);
+    border: 0.5px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .brand h1 {
+    margin: 0 0 4px;
+    font-size: 18px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+
+  .brand p {
+    margin: 0;
+    font-size: 12.5px;
+    color: var(--text-secondary);
+    line-height: 1.5;
+    max-width: 420px;
+  }
+
+  .lang-switch {
+    display: flex;
+    border: 0.5px solid var(--border);
+    border-radius: 999px;
+    overflow: hidden;
+    flex-shrink: 0;
+    background: var(--surface-1);
+  }
+
+  .lang-btn {
+    border: none;
+    background: transparent;
+    color: var(--text-secondary);
+    font-size: 12px;
+    font-weight: 600;
+    padding: 7px 14px;
+    cursor: pointer;
+  }
+
+  .lang-btn.active {
+    background: var(--fill-accent);
+    color: var(--on-accent);
+  }
+
+  /* ================= Reference-driven widget ================= */
+  .shell {
+    border: 0.5px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    height: 580px;
+    background: var(--surface-1);
+    box-shadow: 0 1px 2px rgba(16, 24, 40, 0.04), 0 8px 24px rgba(16, 24, 40, 0.05);
+  }
+
+  .topbar {
+    background: var(--surface-1);
+    border-bottom: 0.5px solid var(--border);
+    padding: 10px 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+  }
+
+  .dot { width: 10px; height: 10px; border-radius: 50%; }
+
+  .topbar-title {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-left: 6px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .status-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #639922;
+    margin-left: auto;
+    flex-shrink: 0;
+  }
+
+  .online-label {
+    font-size: 11px;
+    color: var(--text-muted);
+    white-space: nowrap;
+  }
+
+  .ui-concept-label {
+    font-size: 11px;
+    color: var(--text-muted);
+    margin-left: 8px;
+    border-left: 0.5px solid var(--border);
+    padding-left: 8px;
+    white-space: nowrap;
+  }
+
+  .body {
+    display: flex;
+    flex: 1;
+    min-height: 0;
+  }
+
+  .sidebar {
+    width: 176px;
+    border-right: 0.5px solid var(--border);
+    padding: 12px 8px;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    background: var(--surface-0);
+    overflow-y: auto;
+  }
+
+  .sb-label {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    padding: 0 8px;
+    margin: 8px 0 4px;
+  }
+
+  .sb-label:first-child { margin-top: 0; }
+
+  .sb-item {
+    font-size: 12px;
+    color: var(--text-secondary);
+    padding: 6px 8px;
+    border-radius: 6px;
+    cursor: pointer;
+    line-height: 1.3;
+  }
+
+  .sb-item:hover { background: var(--surface-1); color: var(--text-primary); }
+
+  .sb-item.active {
+    background: var(--bg-accent);
+    color: var(--text-accent);
+    font-weight: 500;
+  }
+
+  .sb-item.kb {
+    cursor: default;
+    font-size: 11px;
+    color: var(--text-muted);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .sb-item.kb:hover { background: transparent; color: var(--text-muted); }
+
+  .chat-area {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  .messages {
+    flex: 1;
+    overflow-y: auto;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .msg {
+    display: flex;
+    gap: 8px;
+    align-items: flex-start;
+  }
+
+  .msg.user { flex-direction: row-reverse; }
+
+  .avatar {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 600;
+    flex-shrink: 0;
+  }
+
+  .avatar-ai { background: #E1F5EE; color: #085041; }
+  .avatar-user { background: var(--bg-accent); color: var(--text-accent); }
+
+  .bubble {
+    max-width: 82%;
+    padding: 10px 13px;
+    border-radius: 10px;
+    font-size: 13px;
+    line-height: 1.6;
+  }
+
+  .bubble-ai {
+    background: var(--surface-1);
+    border: 0.5px solid var(--border);
+    color: var(--text-primary);
+  }
+
+  .bubble-user {
+    background: var(--bg-accent);
+    color: var(--text-accent);
+    border: 0.5px solid var(--border-accent);
+  }
+
+  .source-pills {
+    display: flex;
+    gap: 5px;
+    flex-wrap: wrap;
+    margin-top: 7px;
+  }
+
+  .pill {
+    font-size: 11px;
+    padding: 2px 8px;
+    border-radius: 10px;
+    background: var(--surface-0);
+    border: 0.5px solid var(--border);
+    color: var(--text-muted);
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .input-row {
+    border-top: 0.5px solid var(--border);
+    padding: 10px 12px;
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    flex-shrink: 0;
+    background: var(--surface-0);
+  }
+
+  .input-row input {
+    flex: 1;
+    border: 0.5px solid var(--border);
+    border-radius: var(--radius);
+    padding: 8px 11px;
+    font-size: 13px;
+    background: var(--surface-2);
+    color: var(--text-primary);
+    outline: none;
+    font-family: inherit;
+    min-width: 0;
+  }
+
+  .input-row input:focus { border-color: var(--border-accent); }
+
+  .send-btn {
+    padding: 8px 14px;
+    border-radius: var(--radius);
+    border: 0.5px solid var(--border-accent);
+    background: var(--bg-accent);
+    color: var(--text-accent);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .send-btn:hover { background: var(--fill-accent); color: var(--on-accent); }
+
+  .typing {
+    display: flex;
+    gap: 3px;
+    align-items: center;
+    padding: 10px 13px;
+  }
+
+  .typing span {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--text-muted);
+    animation: blink 1.2s infinite;
+  }
+
+  .typing span:nth-child(2) { animation-delay: 0.2s; }
+  .typing span:nth-child(3) { animation-delay: 0.4s; }
+
+  @keyframes blink { 0%, 80%, 100% { opacity: 0.2; } 40% { opacity: 1; } }
+
+  /* ---------------- Footer ---------------- */
+  .page-footer {
+    margin-top: 16px;
+    text-align: center;
+  }
+
+  .page-footer p {
+    margin: 0;
+    font-size: 11.5px;
+    color: var(--text-muted);
+    line-height: 1.6;
+  }
+
+  /* ---------------- Responsive ---------------- */
+  @media (max-width: 640px) {
+    .page-header { flex-direction: column; }
+    .shell { height: 640px; }
+    .body { flex-direction: column; }
+    .sidebar {
+      width: 100%;
+      flex-direction: row;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      border-right: none;
+      border-bottom: 0.5px solid var(--border);
+      align-items: center;
+      gap: 6px;
+      padding: 8px;
+    }
+    .sb-label { display: none; }
+    .sidebar .sb-item.kb { display: none; }
+    .sb-item {
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="page">
+
+  <header class="page-header">
+    <div class="brand">
+      <span class="brand-emoji" aria-hidden="true">🎨</span>
+      <div>
+        <h1 data-i18n="brandTitle">Luxium RAG-ассистент</h1>
+        <p data-i18n="brandSubtitle">ИИ-помощник по продукции Luxium на основе технической документации, FAQ, глоссария и базы дефектов.</p>
+      </div>
+    </div>
+    <div class="lang-switch" role="group" aria-label="Language switch">
+      <button type="button" class="lang-btn active" data-lang-btn="ru" aria-pressed="true">RU</button>
+      <button type="button" class="lang-btn" data-lang-btn="en" aria-pressed="false">EN</button>
+    </div>
+  </header>
+
+  <div class="shell">
+    <div class="topbar">
+      <div class="dot" style="background:#E24B4A"></div>
+      <div class="dot" style="background:#EF9F27"></div>
+      <div class="dot" style="background:#639922"></div>
+      <span class="topbar-title" data-i18n="widgetTitle">Luxium Knowledge Assistant</span>
+      <div class="status-dot"></div>
+      <span class="online-label" data-i18n="onlineLabel">онлайн</span>
+      <span class="ui-concept-label" data-i18n="uiConceptLabel">UI concept</span>
+    </div>
+
+    <div class="body">
+      <div class="sidebar">
+        <div class="sb-label" data-i18n="scenariosLabel">Сценарии</div>
+        <div id="scenarioList"></div>
+
+        <div class="sb-label" data-i18n="kbLabel">База знаний</div>
+        <div class="sb-item kb"><span aria-hidden="true">📄</span><span data-i18n="kbPdf">20 PDF паспортов</span></div>
+        <div class="sb-item kb"><span aria-hidden="true">❓</span><span data-i18n="kbFaq">FAQ</span></div>
+        <div class="sb-item kb"><span aria-hidden="true">📖</span><span data-i18n="kbGlossary">Глоссарий</span></div>
+        <div class="sb-item kb"><span aria-hidden="true">⚠️</span><span data-i18n="kbDefects">Дефекты (JSON)</span></div>
+      </div>
+
+      <div class="chat-area">
+        <div class="messages" id="messages"></div>
+        <div class="input-row">
+          <input id="userInput" type="text" data-i18n-placeholder="inputPlaceholder" placeholder="Задайте вопрос по продукции Luxium…" />
+          <button type="button" class="send-btn" id="sendBtn">
+            <span aria-hidden="true">➤</span>
+            <span data-i18n="sendLabel">Отправить</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="page-footer">
+    <p data-i18n="mockupNote">Это интерактивный UI-мокап (демо-данные, без бэкенда). Реальный ассистент работает как консольное приложение на Python + ChromaDB + OpenAI API.</p>
+  </footer>
+
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  /* ================= i18n ================= */
+  const I18N = {
+    ru: {
+      pageTitle: "Luxium Knowledge Assistant — UI concept",
+      brandTitle: "Luxium RAG-ассистент",
+      brandSubtitle: "ИИ-помощник по продукции Luxium на основе технической документации, FAQ, глоссария и базы дефектов.",
+      widgetTitle: "Luxium Knowledge Assistant",
+      onlineLabel: "онлайн",
+      uiConceptLabel: "UI concept",
+      scenariosLabel: "Сценарии",
+      kbLabel: "База знаний",
+      kbPdf: "20 PDF паспортов",
+      kbFaq: "FAQ",
+      kbGlossary: "Глоссарий",
+      kbDefects: "Дефекты (JSON)",
+      inputPlaceholder: "Задайте вопрос по продукции Luxium…",
+      sendLabel: "Отправить",
+      youLabel: "ВЫ",
+      aiLabel: "AI",
+      mockupNote: "Это интерактивный UI-мокап (демо-данные, без бэкенда). Реальный ассистент работает как консольное приложение на Python + ChromaDB + OpenAI API.",
+    },
+    en: {
+      pageTitle: "Luxium Knowledge Assistant — UI concept",
+      brandTitle: "Luxium RAG Assistant",
+      brandSubtitle: "AI helper for Luxium products, based on technical documentation, FAQ, glossary and the defects database.",
+      widgetTitle: "Luxium Knowledge Assistant",
+      onlineLabel: "online",
+      uiConceptLabel: "UI concept",
+      scenariosLabel: "Scenarios",
+      kbLabel: "Knowledge base",
+      kbPdf: "20 PDF spec sheets",
+      kbFaq: "FAQ",
+      kbGlossary: "Glossary",
+      kbDefects: "Defects (JSON)",
+      inputPlaceholder: "Ask a question about Luxium products…",
+      sendLabel: "Send",
+      youLabel: "YOU",
+      aiLabel: "AI",
+      mockupNote: "This is an interactive UI mockup (demo data, no backend). The real assistant runs as a Python console app with ChromaDB + OpenAI API.",
+    },
+  };
+
+  /* ================= Scenarios (demo Q&A) ================= */
+  const SCENARIOS = [
+    {
+      labelRu: "Технические характеристики",
+      labelEn: "Technical specifications",
+      qRu: "Как разбавлять Luxium Diamond Max Protect?",
+      qEn: "How do I dilute Luxium Diamond Max Protect?",
+      aRu: "Luxium Diamond Max Protect разбавляется водой не более чем на <strong>5–10%</strong> от объёма. При нанесении валиком или кистью разбавление не требуется. При работе краскопультом допускается добавление воды до 10%.\n\nПрименяйте при температуре основания и воздуха от <strong>+8°C до +35°C</strong>, относительная влажность воздуха не более 80%.",
+      aEn: "Luxium Diamond Max Protect can be diluted with water by no more than <strong>5–10%</strong> of volume. No dilution is needed for roller or brush application. When using a spray gun, up to 10% water may be added.\n\nApply at a substrate and air temperature of <strong>+8°C to +35°C</strong>, with relative humidity no higher than 80%.",
+      sources: ["Diamond Max Protect TDS.pdf", "FAQ_RAG.txt"],
+    },
+    {
+      labelRu: "Дефекты покрытия",
+      labelEn: "Coating defects",
+      qRu: "Почему появляются пузыри при нанесении краски?",
+      qEn: "Why do bubbles appear when applying the paint?",
+      aRu: "Образование пузырей — один из наиболее частых дефектов. Основные причины:\n\n• Нанесение на горячую или слишком холодную поверхность (вне диапазона +8–35°C)\n• Избыточное разбавление состава\n• Нанесение толстым слоем за один проход\n• Высокая влажность подложки (>18%)\n\n<strong>Решение:</strong> удалить вздутия после высыхания, зачистить поверхность и нанести повторно при соблюдении условий.",
+      aEn: "Bubble formation is one of the most common defects. Main causes:\n\n• Applying to a surface that is too hot or too cold (outside +8–35°C)\n• Over-diluting the material\n• Applying a thick coat in a single pass\n• High substrate moisture (>18%)\n\n<strong>Solution:</strong> remove the blisters once dry, clean the surface, and reapply while observing the recommended conditions.",
+      sources: ["defects.json", "Luxium Application Guide.pdf"],
+    },
+    {
+      labelRu: "Сравнение продуктов",
+      labelEn: "Product comparison",
+      qRu: "В чём отличие Diamond Matt от Diamond Extra Matt?",
+      qEn: "What is the difference between Diamond Matt and Diamond Extra Matt?",
+      aRu: "Оба продукта относятся к линейке Diamond, но различаются по степени блеска и области применения:\n\n<strong>Diamond Matt</strong> — матовое покрытие, блеск 3–5%. Подходит для стен в жилых помещениях с нормальной влажностью.\n\n<strong>Diamond Extra Matt</strong> — глубокоматовое покрытие, блеск <2%. Скрывает мелкие неровности поверхности. Рекомендован для потолков и спален.",
+      aEn: "Both products belong to the Diamond line but differ in gloss level and intended use:\n\n<strong>Diamond Matt</strong> — matte finish, gloss 3–5%. Suitable for walls in living spaces with normal humidity.\n\n<strong>Diamond Extra Matt</strong> — deep matte finish, gloss <2%. Hides minor surface imperfections. Recommended for ceilings and bedrooms.",
+      sources: ["Diamond Matt TDS.pdf", "Diamond Extra Matt TDS.pdf"],
+    },
+    {
+      labelRu: "Глоссарий",
+      labelEn: "Glossary",
+      qRu: "Что такое адгезия?",
+      qEn: "What is adhesion?",
+      aRu: "<strong>Адгезия</strong> — это прочность сцепления лакокрасочного покрытия с окрашиваемой поверхностью (подложкой).\n\nИзмеряется в МПа или по шкале от 0 до 5 (ГОСТ 15140). Чем ниже балл — тем выше адгезия. Хорошим считается показатель <strong>0–1 балл</strong>.\n\nДля улучшения адгезии применяют грунтование поверхности перед нанесением финишного покрытия.",
+      aEn: "<strong>Adhesion</strong> is the strength of the bond between a paint coating and the surface being painted (the substrate).\n\nIt is measured in MPa or on a scale from 0 to 5 (GOST 15140). The lower the score, the higher the adhesion. A rating of <strong>0–1</strong> is considered good.\n\nPriming the surface before applying the finish coat improves adhesion.",
+      sources: ["glossary_RAG.txt"],
+    },
+  ];
+
+  const FALLBACK = {
+    aRu: "По вашему запросу найдено несколько релевантных фрагментов в базе знаний. Уточните вопрос или выберите сценарий в боковой панели для демонстрации.",
+    aEn: "Several relevant fragments were found in the knowledge base for your query. Please refine your question, or pick a scenario from the sidebar to see a demo.",
+    sources: ["FAQ_RAG.txt"],
+  };
+
+  /* ================= State ================= */
+  let currentLang = "ru";
+  let currentScenario = 0;
+  let chatLog = []; // { role: 'user'|'ai', scenarioId?, fallback?, rawText? , sources? }
+
+  /* ================= Helpers ================= */
+  const $ = (sel) => document.querySelector(sel);
+  const $$ = (sel) => Array.from(document.querySelectorAll(sel));
+  const t = (key) => (I18N[currentLang] && I18N[currentLang][key]) || key;
+
+  function normalize(str) {
+    return (str || "").toLowerCase().replace(/[^\p{L}\p{N}\s]/gu, "").trim();
+  }
+
+  function matchScenario(text) {
+    const n = normalize(text);
+    if (!n) return -1;
+    for (let i = 0; i < SCENARIOS.length; i++) {
+      const nRu = normalize(SCENARIOS[i].qRu);
+      const nEn = normalize(SCENARIOS[i].qEn);
+      if (n === nRu || n === nEn || nRu.includes(n) || n.includes(nRu) || nEn.includes(n) || n.includes(nEn)) {
+        return i;
+      }
+    }
+    return -1;
+  }
+
+  /* ================= i18n apply ================= */
+  function applyI18n() {
+    document.documentElement.lang = currentLang;
+    document.title = t("pageTitle");
+
+    $$("[data-i18n]").forEach((el) => { el.textContent = t(el.getAttribute("data-i18n")); });
+    $$("[data-i18n-placeholder]").forEach((el) => { el.setAttribute("placeholder", t(el.getAttribute("data-i18n-placeholder"))); });
+
+    $$(".lang-btn").forEach((btn) => {
+      const isActive = btn.getAttribute("data-lang-btn") === currentLang;
+      btn.classList.toggle("active", isActive);
+      btn.setAttribute("aria-pressed", String(isActive));
+    });
+
+    renderScenarioList();
+    renderChat();
+  }
+
+  /* ================= Sidebar scenarios ================= */
+  function renderScenarioList() {
+    const wrap = $("#scenarioList");
+    wrap.innerHTML = "";
+    SCENARIOS.forEach((sc, i) => {
+      const item = document.createElement("div");
+      item.className = "sb-item" + (i === currentScenario ? " active" : "");
+      item.textContent = currentLang === "ru" ? sc.labelRu : sc.labelEn;
+      item.addEventListener("click", () => loadScenario(i));
+      wrap.appendChild(item);
+    });
+  }
+
+  function loadScenario(i) {
+    currentScenario = i;
+    renderScenarioList();
+    chatLog = [];
+    renderChat();
+
+    setTimeout(() => {
+      chatLog.push({ role: "user", scenarioId: i });
+      renderChat();
+      showTyping();
+      setTimeout(() => {
+        hideTyping();
+        chatLog.push({ role: "ai", scenarioId: i, sources: SCENARIOS[i].sources });
+        renderChat();
+      }, 900);
+    }, 100);
+  }
+
+  /* ================= Chat rendering ================= */
+  function renderChat() {
+    const box = $("#messages");
+    const wasTyping = !!document.getElementById("typing-indicator");
+    box.innerHTML = "";
+    chatLog.forEach((msg) => box.appendChild(buildMsgEl(msg)));
+    if (wasTyping) box.appendChild(buildTypingEl());
+    box.scrollTop = box.scrollHeight;
+  }
+
+  function buildMsgEl(msg) {
+    const isUser = msg.role === "user";
+    const div = document.createElement("div");
+    div.className = "msg" + (isUser ? " user" : "");
+
+    const avatar = document.createElement("div");
+    avatar.className = "avatar " + (isUser ? "avatar-user" : "avatar-ai");
+    avatar.textContent = isUser ? t("youLabel") : t("aiLabel");
+
+    const bubble = document.createElement("div");
+    bubble.className = "bubble " + (isUser ? "bubble-user" : "bubble-ai");
+
+    let text, sources;
+    if (msg.scenarioId !== undefined) {
+      const sc = SCENARIOS[msg.scenarioId];
+      text = isUser ? (currentLang === "ru" ? sc.qRu : sc.qEn) : (currentLang === "ru" ? sc.aRu : sc.aEn);
+      sources = msg.sources;
+    } else if (msg.fallback) {
+      text = currentLang === "ru" ? FALLBACK.aRu : FALLBACK.aEn;
+      sources = msg.sources;
+    } else {
+      text = msg.rawText || "";
+      sources = msg.sources;
+    }
+
+    bubble.innerHTML = text.replace(/\n/g, "<br>");
+
+    if (sources && sources.length) {
+      const pills = document.createElement("div");
+      pills.className = "source-pills";
+      pills.innerHTML = sources.map((s) => `<span class="pill"><span aria-hidden="true">📄</span>${s}</span>`).join("");
+      bubble.appendChild(pills);
+    }
+
+    if (isUser) {
+      div.appendChild(bubble);
+      div.appendChild(avatar);
+    } else {
+      div.appendChild(avatar);
+      div.appendChild(bubble);
+    }
+    return div;
+  }
+
+  function buildTypingEl() {
+    const div = document.createElement("div");
+    div.className = "msg";
+    div.id = "typing-indicator";
+    div.innerHTML = `<div class="avatar avatar-ai">${t("aiLabel")}</div><div class="bubble bubble-ai"><div class="typing"><span></span><span></span><span></span></div></div>`;
+    return div;
+  }
+
+  function showTyping() {
+    const box = $("#messages");
+    box.appendChild(buildTypingEl());
+    box.scrollTop = box.scrollHeight;
+  }
+
+  function hideTyping() {
+    const el = document.getElementById("typing-indicator");
+    if (el) el.remove();
+  }
+
+  /* ================= Sending a message ================= */
+  function sendMsg() {
+    const input = $("#userInput");
+    const val = input.value.trim();
+    if (!val) return;
+
+    chatLog.push({ role: "user", rawText: val });
+    renderChat();
+    input.value = "";
+    showTyping();
+
+    const matchIdx = matchScenario(val);
+    setTimeout(() => {
+      hideTyping();
+      if (matchIdx >= 0) {
+        chatLog.push({ role: "ai", scenarioId: matchIdx, sources: SCENARIOS[matchIdx].sources });
+      } else {
+        chatLog.push({ role: "ai", fallback: true, sources: FALLBACK.sources });
+      }
+      renderChat();
+    }, 1000);
+  }
+
+  /* ================= Init ================= */
+  function initLangSwitch() {
+    $$(".lang-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        if (btn.getAttribute("data-lang-btn") === currentLang) return;
+        currentLang = btn.getAttribute("data-lang-btn");
+        applyI18n();
+      });
+    });
+  }
+
+  function initInput() {
+    $("#sendBtn").addEventListener("click", sendMsg);
+    $("#userInput").addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        sendMsg();
+      }
+    });
+  }
+
+  function init() {
+    initLangSwitch();
+    initInput();
+    applyI18n();
+    loadScenario(0);
+  }
+
+  document.addEventListener("DOMContentLoaded", init);
+})();
+</script>
+</body>
+</html>
